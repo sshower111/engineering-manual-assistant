@@ -15,7 +15,7 @@ import argparse
 import logging
 from pathlib import Path
 
-from manual_assistant.assistant import Assistant
+from manual_assistant.assistant import Assistant, gate_signal
 from manual_assistant.config import get_settings
 from manual_assistant.embeddings import SentenceTransformerEmbedder
 from manual_assistant.evaluation import (
@@ -47,7 +47,7 @@ def evaluate(args, size: int, overlap: int, embedder) -> tuple[dict, list[Questi
         # Refusal is decided by the retrieval threshold alone.
         for q in questions:
             hits = store.search(q.question, settings.top_k)
-            refused = not hits or hits[0].score < args.min_score
+            refused = gate_signal(q.question, hits, args.min_score) is None
             results.append(score_question(q, hits, "", refused))
         return summarize(results, with_answers=False), results
 

@@ -29,6 +29,11 @@ def tokenize(text: str) -> list[str]:
     return tokens
 
 
+def identifiers(text: str) -> set[str]:
+    """Whole tokens that look like code names: *cload, ccx_2.21, fem_constraintfixed, 9.81."""
+    return {token for token in TOKEN.findall(text.lower()) if re.search(r"[*._]", token)}
+
+
 class BM25Index:
     def __init__(self, ids: list[str], texts: list[str], k1: float = 1.5, b: float = 0.75):
         self._ids = ids

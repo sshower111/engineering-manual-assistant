@@ -42,3 +42,6 @@ class RetrievedChunk:
     title: str
     section: str
     url: str
+    # Set by hybrid retrieval only, for logging and the keyword gate.
+    bm25_score: float | None = None  # None: not among the keyword-search candidates
+    fused_rank: int | None = None  # 1-based rank after Reciprocal Rank Fusion
