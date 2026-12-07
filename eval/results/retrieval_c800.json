@@ -10,7 +10,8 @@
     "false_refusal_rate": 0.0,
     "chunk_size": 800,
     "chunk_overlap": 150,
-    "min_score": 0.45
+    "min_score": 0.45,
+    "retrieval_mode": "vector"
   },
   "results": [
     {
@@ -26,6 +27,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "3",
@@ -45,6 +48,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*BOUNDARY"
@@ -63,6 +68,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "100 N|100N"
@@ -81,6 +88,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*CLOAD"
@@ -99,6 +108,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Gmsh"
@@ -117,6 +128,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Preferences",
@@ -136,6 +149,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Second Order Linear",
@@ -156,6 +171,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Elmer"
@@ -174,6 +191,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "ccx"
@@ -192,6 +211,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "nonpositive Jacobian"
@@ -210,6 +231,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "9.81"
@@ -228,6 +251,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*INCLUDE"
@@ -238,7 +263,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 1,
-      "top_score": 0.7358,
+      "top_score": 0.7311,
       "facts_found": 0,
       "facts_total": 2,
       "judge_correct": null,
@@ -246,6 +271,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "extrude",
@@ -257,7 +284,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 1,
-      "top_score": 0.7871,
+      "top_score": 0.758,
       "facts_found": 0,
       "facts_total": 1,
       "judge_correct": null,
@@ -265,6 +292,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "wider"
@@ -275,7 +304,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 1,
-      "top_score": 0.7301,
+      "top_score": 0.6213,
       "facts_found": 0,
       "facts_total": 1,
       "judge_correct": null,
@@ -283,6 +312,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "10 m|10 meter|10m"
@@ -301,6 +332,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "last feature"
@@ -311,7 +344,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 1,
-      "top_score": 0.7195,
+      "top_score": 0.7127,
       "facts_found": 0,
       "facts_total": 2,
       "judge_correct": null,
@@ -319,6 +352,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "countersink",
@@ -338,6 +373,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "edge"
@@ -356,6 +393,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "standalone",
@@ -375,6 +414,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "OCCT|OpenCASCADE|Open CASCADE"
@@ -393,6 +434,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "horizontal",
@@ -412,6 +455,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "4|four"
@@ -430,6 +475,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "collinear"
@@ -448,6 +495,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         ".FCMacro"
@@ -466,6 +515,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "/S"
@@ -484,6 +535,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "brew install"
@@ -502,6 +555,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "name",
@@ -521,6 +576,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Ondsel"
@@ -539,6 +596,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "pi",
@@ -558,6 +617,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "position",
@@ -577,6 +638,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "Unified Measurement Facility"
@@ -595,6 +658,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "temperature",
@@ -615,6 +680,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "11"
@@ -633,6 +700,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*CLOAD"
@@ -651,6 +720,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "frequency",
@@ -662,7 +733,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 2,
-      "top_score": 0.6624,
+      "top_score": 0.6679,
       "facts_found": 0,
       "facts_total": 1,
       "judge_correct": null,
@@ -670,6 +741,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "80"
@@ -688,6 +761,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*FREQUENCY",
@@ -707,6 +782,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "10-node|ten-node",
@@ -726,9 +803,11 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
-        "PaStiX",
+        "installed|available",
         "iterative"
       ]
     },
@@ -745,6 +824,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "OMP_NUM_THREADS|OMP NUM THREADS",
@@ -756,7 +837,7 @@
       "answerable": true,
       "refused": false,
       "hit_rank": 1,
-      "top_score": 0.5748,
+      "top_score": 0.5716,
       "facts_found": 0,
       "facts_total": 1,
       "judge_correct": null,
@@ -764,6 +845,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "consistent"
@@ -782,6 +865,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "linear"
@@ -800,6 +885,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "ELSET",
@@ -819,6 +906,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "*END STEP"
@@ -837,6 +926,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": [
         "buckling load"
@@ -855,6 +946,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": []
     },
@@ -871,6 +964,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": []
     },
@@ -887,6 +982,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": []
     },
@@ -903,6 +1000,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": []
     },
@@ -919,6 +1018,8 @@
       "latency_ms": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
+      "judge_input_tokens": 0,
+      "judge_output_tokens": 0,
       "refusal_reason": null,
       "missing_facts": []
     }

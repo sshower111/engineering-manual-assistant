@@ -4,6 +4,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
+from manual_assistant.keyword import identifiers
 from manual_assistant.llm import AnswerGenerator
 from manual_assistant.models import RetrievedChunk
 from manual_assistant.query_log import QueryLogger
@@ -24,6 +25,33 @@ class AskResult:
     hits: list[RetrievedChunk]
     refusal_reason: str | None = None
     record: dict = field(default_factory=dict)
+
+
+def gate_signal(question: str, hits: list[RetrievedChunk], min_score: float) -> str | None:
+    """Gate 1: the signal that lets a question through to the LLM, or None to refuse.
+
+    "cosine": the best cosine similarity reaches ``min_score``.
+    "keyword:<token>": a code-like token in the question (*CLOAD, FEM_ConstraintFixed) is
+    in a chunk that keyword search found. Only hybrid retrieval sets ``bm25_score``, so in
+    vector mode the gate is the cosine threshold alone, as before.
+    """
+    if hits and max(h.score for h in hits) >= min_score:
+        return "cosine"
+    wanted = identifiers(question)
+    for hit in hits:
+        if hit.bm25_score is not None:
+            found = wanted & identifiers(f"{hit.title} - {hit.section}\n{hit.text}")
+            if found:
+                return f"keyword:{min(found)}"
+    return None
+
+
+def hit_record(hit: RetrievedChunk) -> dict:
+    """A hit as logged; hybrid hits also carry their BM25 score and fused rank."""
+    record = {"id": hit.id, "score": hit.score, "url": hit.url}
+    if hit.fused_rank is not None:
+        record.update(bm25=hit.bm25_score, fused_rank=hit.fused_rank)
+    return record
 
 
 def snippet(text: str, max_chars: int) -> str:
@@ -59,11 +87,12 @@ class Assistant:
 
         record = {
             "question": question,
-            "retrieved": [{"id": h.id, "score": h.score, "url": h.url} for h in hits],
+            "retrieved": [hit_record(h) for h in hits],
             "retrieval_ms": round(retrieval_ms, 1),
         }
 
-        if not hits or hits[0].score < self._min_score:
+        record["gate"] = gate_signal(question, hits, self._min_score)
+        if record["gate"] is None:
             response = AskResponse(answer=REFUSAL, citations=[], confidence=0.0)
             record["refusal_reason"] = "low_retrieval_score"
         else:

@@ -1,5 +1,6 @@
 """Chroma-backed vector store: index chunks and retrieve the closest ones."""
 
+import math
 from pathlib import Path
 
 import chromadb
@@ -15,6 +16,12 @@ COLLECTION_METADATA = {"hnsw:space": "cosine", "hnsw:search_ef": 200, "hnsw:cons
 def embedding_text(chunk: Chunk) -> str:
     """Text that gets embedded: the chunk prefixed with where it comes from."""
     return f"{chunk.title} - {chunk.section}\n{chunk.text}"
+
+
+def cosine(a, b) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    return dot / norm if norm else 0.0
 
 
 class VectorStore:
@@ -48,6 +55,27 @@ class VectorStore:
                 metadatas=[c.metadata() for c in batch],
                 embeddings=self._embedder.embed([embedding_text(c) for c in batch]),
             )
+
+    def chunks(self) -> list[Chunk]:
+        """Every stored chunk, e.g. to build the keyword index at startup."""
+        result = self._collection.get(include=["documents", "metadatas"])
+        return [
+            Chunk(id=chunk_id, text=text, **meta)
+            for chunk_id, text, meta in zip(
+                result["ids"], result["documents"], result["metadatas"], strict=True
+            )
+        ]
+
+    def cosine_scores(self, query: str, ids: list[str]) -> dict[str, float]:
+        """Cosine similarity of the query to the given chunks, e.g. ones found by keyword only."""
+        if not ids:
+            return {}
+        result = self._collection.get(ids=ids, include=["embeddings"])
+        (query_vector,) = self._embedder.embed([query])
+        return {
+            chunk_id: round(cosine(query_vector, vector), 4)
+            for chunk_id, vector in zip(result["ids"], result["embeddings"], strict=True)
+        }
 
     def search(self, query: str, top_k: int) -> list[RetrievedChunk]:
         result = self._collection.query(

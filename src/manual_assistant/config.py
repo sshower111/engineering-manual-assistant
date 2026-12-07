@@ -1,6 +1,7 @@
 """Application settings, read from environment variables (prefix ``MA_``)."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -16,6 +17,10 @@ class Settings(BaseSettings):
 
     chunk_size: int = 800  # characters
     chunk_overlap: int = 150  # characters
+
+    # "vector": embeddings only. "hybrid": embeddings + BM25 keyword search, fused by rank.
+    # Hybrid removed every false refusal on the held-out keyword set (see README).
+    retrieval_mode: Literal["vector", "hybrid"] = "hybrid"
 
     top_k: int = 5
     # Refuse without calling the LLM when the best cosine similarity is below this.

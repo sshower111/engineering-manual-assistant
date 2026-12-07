@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 from fakes import FakeGenerator, FakeRetriever, chunk
 
@@ -38,6 +39,16 @@ def test_refuses_without_calling_llm_when_scores_are_low(tmp_path):
     assert response.confidence == 0.0
     assert generator.calls == []
     assert read_log(tmp_path)[0]["refusal_reason"] == "low_retrieval_score"
+
+
+def test_logs_the_keyword_signal_that_passed_gate_1(tmp_path):
+    hit = replace(chunk("a", 0.37, "The *CLOAD card applies a concentrated force."), bm25_score=9.0)
+    generator = FakeGenerator()
+
+    make_assistant([hit], generator, tmp_path, min_score=0.45).ask("What does *CLOAD do?")
+
+    assert generator.calls == ["What does *CLOAD do?"]
+    assert read_log(tmp_path)[0]["gate"] == "keyword:*cload"
 
 
 def test_refuses_when_nothing_is_retrieved(tmp_path):

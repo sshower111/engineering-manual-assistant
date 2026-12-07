@@ -28,6 +28,7 @@ def require_index(store, collection: str) -> None:
 
 def build_assistant(settings: Settings) -> Assistant:
     from manual_assistant.embeddings import SentenceTransformerEmbedder
+    from manual_assistant.hybrid import build_retriever
     from manual_assistant.llm import ClaudeAnswerGenerator
     from manual_assistant.query_log import QueryLogger
     from manual_assistant.store import VectorStore
@@ -42,7 +43,7 @@ def build_assistant(settings: Settings) -> Assistant:
         settings.llm_model, settings.llm_max_tokens, settings.llm_effort
     )
     return Assistant(
-        store,
+        build_retriever(store, settings.retrieval_mode),
         generator,
         QueryLogger(settings.log_file),
         top_k=settings.top_k,
