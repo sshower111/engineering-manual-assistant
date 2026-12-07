@@ -49,6 +49,16 @@ class VectorStore:
                 embeddings=self._embedder.embed([embedding_text(c) for c in batch]),
             )
 
+    def chunks(self) -> list[Chunk]:
+        """Every stored chunk, e.g. to build the keyword index at startup."""
+        result = self._collection.get(include=["documents", "metadatas"])
+        return [
+            Chunk(id=chunk_id, text=text, **meta)
+            for chunk_id, text, meta in zip(
+                result["ids"], result["documents"], result["metadatas"], strict=True
+            )
+        ]
+
     def search(self, query: str, top_k: int) -> list[RetrievedChunk]:
         result = self._collection.query(
             query_embeddings=self._embedder.embed([query]),
