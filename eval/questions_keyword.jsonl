@@ -1,0 +1,10 @@
+{"id": "k01", "question": "What does the *CLOAD keyword do?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *CLOAD"], "key_facts": ["concentrated force|concentrated load"]}
+{"id": "k02", "question": "What does the *ANSYS_SOLVE keyword do?", "answerable": false, "corpus": null, "expected_sources": [], "key_facts": []}
+{"id": "k03", "question": "What does *BOUNDARY do?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *BOUNDARY"], "key_facts": []}
+{"id": "k04", "question": "What is the *STEP card for?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *STEP"], "key_facts": []}
+{"id": "k05", "question": "What does the *DENSITY keyword define?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *DENSITY"], "key_facts": ["density"]}
+{"id": "k06", "question": "What does DLOAD do in CalculiX?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *DLOAD"], "key_facts": []}
+{"id": "k07", "question": "What does *NODE PRINT write?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *NODE PRINT"], "key_facts": []}
+{"id": "k08", "question": "What is *AMPLITUDE used for?", "answerable": true, "corpus": "calculix", "expected_sources": ["Input deck format > *AMPLITUDE"], "key_facts": []}
+{"id": "k09", "question": "What does the *MESH_REFINE_AUTO keyword do?", "answerable": false, "corpus": null, "expected_sources": [], "key_facts": []}
+{"id": "k10", "question": "What does the GPU parameter of *CLOAD do?", "answerable": false, "corpus": null, "expected_sources": [], "key_facts": []}

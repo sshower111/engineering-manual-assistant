@@ -10,6 +10,9 @@ Examples:
     # Retrieval only, vector + BM25 keyword search (results get a "_hybrid" suffix)
     python eval/run_eval.py --retrieval-only --retrieval-mode hybrid
 
+    # Held-out keyword questions (results get a "_keyword" suffix)
+    python eval/run_eval.py --retrieval-only --questions eval/questions_keyword.jsonl
+
 Each configuration is "size:overlap" in characters and uses its own Chroma
 collection (manuals_c<size>). Results go to eval/results/.
 """
@@ -47,7 +50,7 @@ def evaluate(args, size: int, overlap: int, embedder) -> tuple[dict, list[Questi
     store = VectorStore(settings.chroma_dir, collection, embedder)
     require_index(store, collection)  # an empty collection would score 0 on everything
     retriever = build_retriever(store, args.retrieval_mode)
-    questions = load_questions(EVAL_DIR / "questions.jsonl")
+    questions = load_questions(args.questions)
     results = []
 
     if args.retrieval_only:
@@ -88,8 +91,11 @@ def evaluate(args, size: int, overlap: int, embedder) -> tuple[dict, list[Questi
 
 
 def suffix(args) -> str:
-    """File-name suffix: none for vector mode, so earlier results keep their names."""
-    return "" if args.retrieval_mode == "vector" else f"_{args.retrieval_mode}"
+    """File-name suffix: none for the default set in vector mode, so earlier results keep
+    their names; e.g. "_hybrid" or "_keyword_hybrid" otherwise."""
+    name = args.questions.stem.removeprefix("questions")
+    mode = "" if args.retrieval_mode == "vector" else f"_{args.retrieval_mode}"
+    return f"{name}{mode}"
 
 
 COLUMNS = [
@@ -127,6 +133,9 @@ def main() -> None:
     parser.add_argument("--retrieval-only", action="store_true", help="skip the LLM")
     parser.add_argument("--judge", action="store_true", help="also grade answers with an LLM")
     parser.add_argument("--min-score", type=float, default=settings.min_score)
+    parser.add_argument(
+        "--questions", type=Path, default=EVAL_DIR / "questions.jsonl", help="JSONL file"
+    )
     parser.add_argument(
         "--retrieval-mode", choices=["vector", "hybrid"], default=settings.retrieval_mode
     )
